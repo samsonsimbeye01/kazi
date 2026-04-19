@@ -1,0 +1,7 @@
+{
+  "name": "GigsLive",
+  "description": "A real-time gig marketplace with AI matching, live auctions, and secure escrow.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

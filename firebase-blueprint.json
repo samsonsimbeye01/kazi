@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information, role, and reputation metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["worker", "client", "admin"] },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "rating": { "type": "number" },
+        "completionRate": { "type": "number" },
+        "verificationLevel": { "type": "integer" },
+        "trustScore": { "type": "number" },
+        "walletBalance": { "type": "number" },
+        "escrowBalance": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "busy", "offline"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role"]
+    },
+    "Gig": {
+      "title": "Gig",
+      "description": "Represents a job listing in the marketplace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "budget": { "type": "number" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "clientUid": { "type": "string" },
+        "workerUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "assigned", "in-progress", "completed", "disputed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "boosted": { "type": "boolean" },
+        "applicationsCount": { "type": "integer" },
+        "step": { "type": "integer" }
+      },
+      "required": ["id", "title", "category", "budget", "clientUid", "status", "createdAt"]
+    },
+    "Auction": {
+      "title": "Auction",
+      "description": "Represents a live auction for a gig.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gigId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "currentBid": { "type": "number" },
+        "highestBidderUid": { "type": "string" },
+        "reservePrice": { "type": "number" },
+        "buyNowPrice": { "type": "number" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "bidsCount": { "type": "integer" },
+        "biddersCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "ended"] }
+      },
+      "required": ["id", "gigId", "title", "currentBid", "reservePrice", "buyNowPrice", "endTime", "status"]
+    },
+    "Bid": {
+      "title": "Bid",
+      "description": "A bid placed on an auction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "auctionId": { "type": "string" },
+        "bidderUid": { "type": "string" },
+        "bidderName": { "type": "string" },
+        "amount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "auctionId", "bidderUid", "amount", "timestamp"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A financial transaction for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userUid": { "type": "string" },
+        "type": { "type": "string", "enum": ["in", "out"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userUid", "type", "amount", "status", "timestamp"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "A worker's application for a gig.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gigId": { "type": "string" },
+        "workerUid": { "type": "string" },
+        "workerName": { "type": "string" },
+        "workerPhoto": { "type": "string" },
+        "workerRating": { "type": "number" },
+        "coverLetter": { "type": "string" },
+        "proposedBudget": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "gigId", "workerUid", "workerName", "coverLetter", "proposedBudget", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userUid": { "type": "string" },
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userUid", "title", "desc", "read", "timestamp"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A review left by a user for another user after a gig",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gigId": { "type": "string" },
+        "reviewerUid": { "type": "string" },
+        "revieweeUid": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["client", "worker"] }
+      },
+      "required": ["id", "gigId", "reviewerUid", "revieweeUid", "rating", "comment", "timestamp", "role"]
+    },
+    "Dispute": {
+      "title": "Dispute",
+      "description": "A dispute raised for a gig",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gigId": { "type": "string" },
+        "raisedByUid": { "type": "string" },
+        "raisedByName": { "type": "string" },
+        "otherPartyUid": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "evidenceUrls": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pending", "under-review", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "resolution": { "type": "string" }
+      },
+      "required": ["id", "gigId", "raisedByUid", "raisedByName", "otherPartyUid", "reason", "details", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": { "$ref": "UserProfile" }, "description": "User profiles collection." },
+    "gigs": { "schema": { "$ref": "Gig" }, "description": "Gig listings collection." },
+    "auctions": { "schema": { "$ref": "Auction" }, "description": "Live auctions collection." },
+    "auctions/{auctionId}/bids": { "schema": { "$ref": "Bid" }, "description": "Bids for a specific auction." },
+    "users/{userId}/transactions": { "schema": { "$ref": "Transaction" }, "description": "User transaction history." },
+    "users/{userId}/notifications": { "schema": { "$ref": "Notification" }, "description": "User notifications." },
+    "applications": { "schema": { "$ref": "Application" }, "description": "Gig applications collection." },
+    "chats": { "schema": { "$ref": "Chat" }, "description": "Chat conversations." },
+    "chats/{chatId}/messages": { "schema": { "$ref": "Message" }, "description": "Chat messages." },
+    "reviews": { "schema": { "$ref": "Review" }, "description": "User reviews." },
+    "disputes": { "schema": { "$ref": "Dispute" }, "description": "Disputes raised for gigs." }
+  }
+}
